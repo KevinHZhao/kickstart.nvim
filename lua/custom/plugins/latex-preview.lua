@@ -1,9 +1,14 @@
-vim.pack.add({
-  { src = "https://github.com/folke/snacks.nvim" },
-  { src = "https://github.com/sonv/latex-preview.nvim" },
-})
+-- added for Rex support, using copilot's suggestion
+if vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+  vim.env.SNACKS_GHOSTTY = "1"
+end
 
-require("snacks").setup({
+vim.pack.add {
+  { src = 'https://github.com/folke/snacks.nvim' },
+  { src = 'https://github.com/sonv/latex-preview.nvim' },
+}
+
+require('snacks').setup {
   image = {
     enabled = true,
 
@@ -11,19 +16,19 @@ require("snacks").setup({
       enabled = true,
       inline = true,
       float = true,
-      max_width=40,
-      max_height=30,
+      max_width = 40,
+      max_height = 30,
     },
 
-    math = {enabled = false}
+    math = { enabled = false },
   },
-})
+}
 
-require("latex-preview").setup({
+require('latex-preview').setup {
   enabled = true,
-  filetypes = { "tex", "latex", "markdown", "rmd", "quarto" },
-  setup_keymap = false,        -- install the toggle key automatically
-  keymap = "<leader>ih",       -- the toggle key (or list of keys)
+  filetypes = { 'tex', 'latex', 'markdown', 'rmd', 'quarto' },
+  setup_keymap = false, -- install the toggle key automatically
+  keymap = '<leader>ih', -- the toggle key (or list of keys)
 
   -- Disk cache is off by default; live hover always uses temp files.
   -- Set cache = true to persist renders across sessions.
@@ -33,33 +38,33 @@ require("latex-preview").setup({
   --                     (falls back to stdpath cache for unsaved buffers)
   --   "/some/path"    — a fixed global directory for all buffers
   --   function(buf)   — called per buffer, return an absolute path
-  cache_dir = "aux",
+  cache_dir = 'aux',
 
   daemon = {
-    cmd = nil,                 -- override daemon command if needed
+    cmd = nil, -- override daemon command if needed
     max_restarts = 3,
     ready_timeout_ms = 8000,
   },
 
   extract = {
-    scan_sty = true,           -- find macros in local .sty files
-    sty_search_depth = 4,      -- walk up this many parent directories
-    rewrite_providecommand = true,  -- MathJax compat
-    rewrite_edef = true,       -- MathJax compat
+    scan_sty = true, -- find macros in local .sty files
+    sty_search_depth = 4, -- walk up this many parent directories
+    rewrite_providecommand = true, -- MathJax compat
+    rewrite_edef = true, -- MathJax compat
   },
 
   render = {
-    fg = function()            -- defaults to current Normal hl fg
-      local hl = vim.api.nvim_get_hl(0, { name = "Normal" })
-      if hl and hl.fg then return string.format("#%06x", hl.fg) end
-      return "#000000"
+    fg = function() -- defaults to current Normal hl fg
+      local hl = vim.api.nvim_get_hl(0, { name = 'Normal' })
+      if hl and hl.fg then return string.format('#%06x', hl.fg) end
+      return '#000000'
     end,
-    font_size = 12,            -- inline MathJax font size in pixels
-    display_font_size = 12,    -- display MathJax font size in pixels
-    display_math_style = "display", -- "display" for LaTeX display style, "text" for compact previews
-    pad_to_cells = true,       -- prevent terminal-cell rounding from enlarging short equations
-    density = 300,             -- DPI for SVG -> PNG
-    svg_to_png = "auto",       -- "auto", "rsvg", or "magick"
+    font_size = 12, -- inline MathJax font size in pixels
+    display_font_size = 12, -- display MathJax font size in pixels
+    display_math_style = 'display', -- "display" for LaTeX display style, "text" for compact previews
+    pad_to_cells = true, -- prevent terminal-cell rounding from enlarging short equations
+    density = 300, -- DPI for SVG -> PNG
+    svg_to_png = 'auto', -- "auto", "rsvg", or "magick"
   },
 
   popup = {
@@ -71,23 +76,23 @@ require("latex-preview").setup({
   },
 
   hover = {
-    auto_open = nil,        -- nil = follow Snacks image.doc.float
-    toggle_keymap = "<leader>iH", -- runtime auto-hover toggle when setup_keymap=true
+    auto_open = nil, -- nil = follow Snacks image.doc.float
+    toggle_keymap = '<leader>iH', -- runtime auto-hover toggle when setup_keymap=true
   },
 
   references = {
-    enabled = true,         -- preview equations referenced by \ref, \eqref, \cref, ...
-    toggle_keymap = "<leader>ir", -- runtime toggle when setup_keymap=true
+    enabled = true, -- preview equations referenced by \ref, \eqref, \cref, ...
+    toggle_keymap = '<leader>ir', -- runtime toggle when setup_keymap=true
   },
 
   theorem_references = {
-    enabled = true,         -- preview labeled theorem/lemma/proposition/definition blocks
-    toggle_keymap = "<leader>it", -- runtime toggle when setup_keymap=true
+    enabled = true, -- preview labeled theorem/lemma/proposition/definition blocks
+    toggle_keymap = '<leader>it', -- runtime toggle when setup_keymap=true
   },
 
   citations = {
-    enabled = true,         -- preview BibTeX entries referenced by \cite... commands
-    toggle_keymap = "<leader>ic", -- runtime toggle when setup_keymap=true
+    enabled = true, -- preview BibTeX entries referenced by \cite... commands
+    toggle_keymap = '<leader>ic', -- runtime toggle when setup_keymap=true
   },
 
   snacks = {
@@ -108,4 +113,4 @@ require("latex-preview").setup({
 
   -- Note: popup sizing, border, padding, and similar visual options still
   -- come from your snacks.nvim image.doc config.
-})
+}

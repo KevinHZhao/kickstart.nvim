@@ -235,22 +235,22 @@ do
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
   -- Keybind for clearing multicursors (only enable after 0.13 release)
-  -- vim.keymap.set('n', '<C-[>', function()
-  --   local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
-  --   vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-  -- end)
+  vim.keymap.set('n', '<C-[>', function()
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+ end)
 
   -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
-  vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
-  vim.keymap.set("n", "<C-S-l>", "<C-w>L", { desc = "Move window to the right" })
-  vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
-  vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
+  vim.keymap.set('n', '<C-S-h>', '<C-w>H', { desc = 'Move window to the left' })
+  vim.keymap.set('n', '<C-S-l>', '<C-w>L', { desc = 'Move window to the right' })
+  vim.keymap.set('n', '<C-S-j>', '<C-w>J', { desc = 'Move window to the lower' })
+  vim.keymap.set('n', '<C-S-k>', '<C-w>K', { desc = 'Move window to the upper' })
 
-  vim.keymap.set("n", "<C-S-.>", "<C-w>>", { desc = "Make window wider" })
-  vim.keymap.set("n", "<C-S-,>", "<C-w><", { desc = "Make window narrower" })
-  vim.keymap.set("n", "<C-=>", "<C-w>=", { desc = "Make window equal width" })
-  vim.keymap.set("n", "<C-S-=>", "<C-w>+", { desc = "Make window taller" })
-  vim.keymap.set("n", "<C-->", "<C-w>-", { desc = "Make window shorter" })
+  vim.keymap.set('n', '<C-S-.>', '<C-w>>', { desc = 'Make window wider' })
+  vim.keymap.set('n', '<C-S-,>', '<C-w><', { desc = 'Make window narrower' })
+  vim.keymap.set('n', '<C-=>', '<C-w>=', { desc = 'Make window equal width' })
+  vim.keymap.set('n', '<C-S-=>', '<C-w>+', { desc = 'Make window taller' })
+  vim.keymap.set('n', '<C-->', '<C-w>-', { desc = 'Make window shorter' })
 
   -- [[ Basic Autocommands ]]
   --  See `:help lua-guide-autocommands`
@@ -438,21 +438,21 @@ do
   -- vim.pack.add { gh 'catppuccin/nvim' }
   vim.pack.add { gh 'akashsanapala2004/neonforge.nvim' }
   vim.pack.add { gh 'HiPhish/rainbow-delimiters.nvim' }
-  require 'rainbow-delimiters.setup'.setup {
+  require('rainbow-delimiters.setup').setup {
     strategy = {
       [''] = function(bufnr)
-        if vim.api.nvim_get_option_value("buftype", {buf = bufnr}) == "terminal" then
+        if vim.api.nvim_get_option_value('buftype', { buf = bufnr }) == 'terminal' then
           return nil
         else
           return 'rainbow-delimiters.strategy.global'
         end
-      end
-    }
+      end,
+    },
   }
   ---@diagnostic disable-next-line: missing-fields
   require('neonforge').setup {
     transparent = true,
-    italic_comments = true
+    italic_comments = true,
   }
 
   -- Load the colorscheme here.
@@ -551,7 +551,7 @@ do
     gh 'nvim-telescope/telescope-ui-select.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
-  vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
+  vim.api.nvim_set_hl(0, 'TelescopeNormal', { bg = 'none' })
   -- NOTE: You can install multiple plugins at once
   vim.pack.add(telescope_plugins)
 
@@ -685,8 +685,8 @@ do
   vim.pack.add { gh 'j-hui/fidget.nvim' }
   require('fidget').setup {
     progress = {
-      suppress_on_insert = true
-    }
+      suppress_on_insert = true,
+    },
   }
 
   --  This function gets run when an LSP attaches to a particular buffer.
@@ -807,9 +807,7 @@ do
         },
       },
     },
-    ltex_plus = {
-      
-    },
+    ltex_plus = {},
   }
 
   vim.pack.add {
@@ -855,7 +853,7 @@ do
   -- [[ Formatting ]]
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
-    notify_on_error = false,
+    notify_on_error = true,
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
@@ -875,10 +873,12 @@ do
     formatters_by_ft = {
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
+      python = { "isort", "black" },
+      lua = { "stylua" },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      r = { 'air' },
     },
   }
 
@@ -901,8 +901,8 @@ do
   --    See the README about individual language/framework/plugin snippets:
   --    https://github.com/rafamadriz/friendly-snippets
   --
-  -- vim.pack.add { gh 'rafamadriz/friendly-snippets' }
-  -- require('luasnip.loaders.from_vscode').lazy_load()
+  vim.pack.add { gh 'rafamadriz/friendly-snippets' }
+  require('luasnip.loaders.from_vscode').lazy_load()
 
   -- [[ Autocomplete Engine ]]
   vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
@@ -938,7 +938,7 @@ do
     appearance = {
       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
       -- Adjusts spacing to ensure icons are aligned
-      nerd_font_variant = 'mono',
+      nerd_font_variant = 'normal',
     },
 
     completion = {
@@ -1016,6 +1016,7 @@ do
 
       local language = vim.treesitter.language.get_lang(filetype)
       if not language then return end
+      if filetype == 'tex' or filetype == 'csv' then return end -- TeX files use vimtex, csv looks ugly due to inconsistent highlighting
 
       local installed_parsers = require('nvim-treesitter').get_installed 'parsers'
 
