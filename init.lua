@@ -225,14 +225,20 @@ do
   -- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
   -- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
-  -- Keybinds to make split navigation easier.
-  --  Use CTRL+<hjkl> to switch between windows
-  --
-  --  See `:help wincmd` for a list of all window commands
-  vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-  vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-  vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-  vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+  -- Prefer Neovim windows; fall back to the surrounding Rex panes at an edge.
+  local function move_focus(key, direction)
+    local current_win = vim.api.nvim_get_current_win()
+    vim.cmd('wincmd ' .. key)
+
+    if vim.api.nvim_get_current_win() == current_win and vim.env.REX_BLOCK then
+      vim.system({ 'rex', 'focus', direction }, { detach = true })
+    end
+  end
+
+  vim.keymap.set('n', '<C-h>', function() move_focus('h', 'left') end, { desc = 'Move focus left (Neovim, then Rex)' })
+  vim.keymap.set('n', '<C-j>', function() move_focus('j', 'down') end, { desc = 'Move focus down (Neovim, then Rex)' })
+  vim.keymap.set('n', '<C-k>', function() move_focus('k', 'up') end, { desc = 'Move focus up (Neovim, then Rex)' })
+  vim.keymap.set('n', '<C-l>', function() move_focus('l', 'right') end, { desc = 'Move focus right (Neovim, then Rex)' })
 
   -- Keybind for clearing multicursors (only enable after 0.13 release)
   vim.keymap.set('n', '<C-[>', function()
